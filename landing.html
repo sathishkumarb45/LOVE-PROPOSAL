@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Valentine's Day ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(-45deg,#ff4e8b,#ff0844,#ff9a9e,#fad0c4);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+}
+
+/* Background gradient animation */
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Center Box */
+.container{
+    text-align:center;
+    z-index:2;
+}
+
+h1{
+    font-size:55px;
+    color:white;
+    animation: glow 2s infinite alternate;
+}
+
+/* Glowing text */
+@keyframes glow{
+    from{ text-shadow:0 0 10px white; }
+    to{ text-shadow:0 0 35px #fff, 0 0 60px #ff4e8b; }
+}
+
+/* Beating heart */
+.big-heart{
+    font-size:70px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+/* Surprise Button */
+button{
+    margin-top:30px;
+    padding:18px 45px;
+    font-size:22px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff0844;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 20px rgba(255,255,255,0.7);
+    animation: pulse 2s infinite;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:#ffe6f0;
+}
+
+@keyframes pulse{
+    0%{box-shadow:0 0 20px rgba(255,255,255,0.7);}
+    50%{box-shadow:0 0 40px rgba(255,255,255,1);}
+    100%{box-shadow:0 0 20px rgba(255,255,255,0.7);}
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    bottom:-50px;
+    font-size:20px;
+    animation: floatUp linear infinite;
+    opacity:0.7;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0) scale(1);
+        opacity:0.7;
+    }
+    to{
+        transform:translateY(-110vh) scale(1.5);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="big-heart">💖</div>
+    <h1>Happy Valentine's Day ❤️</h1>
+    <button onclick="openGift()">🎁 Open Your Surprise</button>
+</div>
+
+<script>
+function openGift(){
+    window.location.href = "index.html";
+}
+
+/* Generate Floating Hearts */
+for(let i=0;i<25;i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (3 + Math.random()*5) + "s";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
